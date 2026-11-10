@@ -82,6 +82,9 @@
     # jack.enable = true;
   };
 
+  # Enable smartcard daemon for YubiKey hardware integration
+  services.pcscd.enable = true;
+
   # Enable touchpad support (enabled default in most desktopManager).
   # services.libinput.enable = true;
 
