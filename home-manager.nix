@@ -65,7 +65,7 @@
         read -r msg && \
         git commit -m "$msg" && \
         sudo nixos-rebuild switch --flake .#desktop && \
-        git push origin main
+        git push
       '';
     };
   };
