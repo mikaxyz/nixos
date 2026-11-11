@@ -119,6 +119,7 @@
     wget
     git
     nixfmt
+    yubikey-manager
     jetbrains.webstorm
     mangohud
     protonup-qt
