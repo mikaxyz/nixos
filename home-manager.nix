@@ -2,6 +2,10 @@
   # Define the state version (match your system state version)
   home.stateVersion = "26.05";
 
+  imports = [
+    ./modules/home/ssh.nix
+  ];
+
   # -------------------------------------------------------------------------
   # 🎯 TARGET 1: GNOME
   # -------------------------------------------------------------------------
