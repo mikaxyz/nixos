@@ -7,7 +7,9 @@
 
     matchBlocks = {
       "*" = {
-        identityFile = "~/.ssh/id_ed25519_sk";
+        # TODO: Fix this when yubikey is close to keyboard...
+        # identityFile = "~/.ssh/id_ed25519_sk";
+        identityFile = "~/.ssh/id_ed25519";
         serverAliveInterval = 60;
         serverAliveCountMax = 3;
       };
