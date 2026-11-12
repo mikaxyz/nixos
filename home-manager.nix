@@ -1,5 +1,6 @@
-{ config, pkgs, ... }: {
-  # Define the state version (match your system state version)
+{ config, pkgs, ... }:
+
+{
   home.stateVersion = "26.05";
 
   imports = [
@@ -107,11 +108,10 @@
   programs.git = {
     enable = true;
 
-    # Modern structure maps directly into the backend settings schema
     settings = {
       user = {
         name = "Mika Jauhonen";
-        email = "me@mika.xyz"; # Replace with your actual email
+        email = "me@mika.xyz";
       };
 
       alias = {
