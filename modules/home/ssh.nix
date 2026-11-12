@@ -5,7 +5,7 @@
     enable = true;
     enableDefaultConfig = false;
 
-    matchBlocks = {
+    settings = {
       "*" = {
         # TODO: Fix this when yubikey is close to keyboard...
         # identityFile = "~/.ssh/id_ed25519_sk";
