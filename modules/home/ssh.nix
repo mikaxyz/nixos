@@ -13,6 +13,11 @@
         serverAliveInterval = 60;
         serverAliveCountMax = 3;
       };
+      "mikaxyz00" = {
+        Port = 2222;
+        HostName = "157.180.70.178";
+        User = "mika";
+      };
     };
   };
 }
