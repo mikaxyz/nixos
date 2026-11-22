@@ -64,10 +64,10 @@
 
   # Keyboard
   services.xserver.xkb = {
-    layout = "se";
-    variant = "nodeadkeys";
+    layout = "us";
+    variant = "";
   };
-  console.keyMap = "sv-latin1";
+  console.keyMap = "us";
 
   # Sound
   services.pulseaudio.enable = false;
