@@ -53,6 +53,7 @@
 
   services.printing.enable = false;
   services.pcscd.enable = true; # YubiKey
+  services.openssh.enable = true;
 
   # Desktop Environment
   services.displayManager.gdm.enable = true;
