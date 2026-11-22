@@ -69,6 +69,20 @@
   };
   console.keyMap = "us";
 
+  services.keyd = {
+    enable = true;
+    keyboards = {
+      default = {
+        ids = [ "*" ];
+        settings = {
+          main = {
+            capslock = "overload(control, esc)";
+          };
+        };
+      };
+    };
+  };
+
   # Sound
   services.pulseaudio.enable = false;
   services.pipewire = {
