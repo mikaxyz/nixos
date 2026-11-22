@@ -5,6 +5,7 @@
 
   imports = [
     ./modules/home/ssh.nix
+    ./modules/home/waybar.nix
   ];
 
   xdg.desktopEntries = {

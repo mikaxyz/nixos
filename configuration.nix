@@ -26,6 +26,24 @@
     lutris
     bottles
     heroic
+    # Hyprland
+    wofi
+    thunar
+    hyprlauncher
+    waybar
+    kitty
+    hyprpaper
+    hyprpolkitagent
+    dunst
+    wl-clipboard
+    adwaita-icon-theme
+    bibata-cursors
+  ];
+
+  fonts.packages = with pkgs; [
+    nerd-fonts.jetbrains-mono
+    nerd-fonts.symbols-only
+    font-awesome
   ];
 
   environment.variables.EDITOR = "vim";
@@ -60,7 +78,12 @@
   # services.displayManager.lightdm.enable = false;
   services.desktopManager.gnome.enable = true;
   services.desktopManager.plasma6.enable = false;
-  programs.hyprland.enable = false;
+
+  programs.hyprland = {
+    enable = true;
+    withUWSM = true;
+    xwayland.enable = true;
+  };
 
   # Keyboard
   services.xserver.xkb = {
