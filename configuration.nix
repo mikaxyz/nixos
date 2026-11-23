@@ -30,7 +30,6 @@
     wofi
     thunar
     hyprlauncher
-    waybar
     kitty
     hyprpaper
     hyprpolkitagent
