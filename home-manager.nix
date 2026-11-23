@@ -4,10 +4,12 @@
   home.stateVersion = "26.05";
 
   imports = [
+    ./modules/home/ashell.nix
+    ./modules/home/bash.nix
+    ./modules/home/git.nix
     ./modules/home/hyprland.nix
     ./modules/home/ssh.nix
     # ./modules/home/waybar.nix
-    ./modules/home/ashell.nix
   ];
 
   xdg.desktopEntries = {
@@ -88,54 +90,4 @@
     htop
     btop
   ];
-
-  # Shell aliases
-  programs.bash = {
-    enable = true;
-    shellAliases = {
-      ll = "ls -la";
-
-      # Commit and push changes. Rebuild flake and switch
-      mj-sys-update = ''
-        cd ~/nixos && \
-        git add . && \
-        echo "=== Commit message ===" && \
-        read -r msg && \
-        git commit -m "$msg" && \
-        sudo nixos-rebuild switch --flake .#desktop && \
-        git push
-      '';
-    };
-  };
-
-  programs.git = {
-    enable = true;
-
-    settings = {
-      user = {
-        name = "Mika Jauhonen";
-        email = "me@mika.xyz";
-      };
-
-      alias = {
-        st = "status";
-        co = "checkout";
-        br = "branch";
-        df = "diff";
-        graph = "log --graph --oneline --all --decorate";
-      };
-
-      init = {
-        defaultBranch = "main";
-      };
-
-      pull = {
-        rebase = true;
-      };
-
-      core = {
-        editor = "vim";
-      };
-    };
-  };
 }
