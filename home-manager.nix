@@ -4,6 +4,7 @@
   home.stateVersion = "26.05";
 
   imports = [
+    ./modules/home/hyprland.nix
     ./modules/home/ssh.nix
     # ./modules/home/waybar.nix
     ./modules/home/ashell.nix

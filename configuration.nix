@@ -5,6 +5,7 @@
 
   imports = [
     ./hardware-configuration.nix
+    ./modules/nixos/hyprland.nix
   ];
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
@@ -26,15 +27,6 @@
     lutris
     bottles
     heroic
-    # Hyprland
-    wofi
-    thunar
-    hyprlauncher
-    kitty
-    hyprpaper
-    hyprpolkitagent
-    dunst
-    wl-clipboard
     adwaita-icon-theme
     bibata-cursors
   ];
@@ -77,12 +69,6 @@
   # services.displayManager.lightdm.enable = false;
   services.desktopManager.gnome.enable = true;
   services.desktopManager.plasma6.enable = false;
-
-  programs.hyprland = {
-    enable = true;
-    withUWSM = true;
-    xwayland.enable = true;
-  };
 
   # Keyboard
   services.xserver.xkb = {
