@@ -18,7 +18,6 @@ hl.monitor({
 -- Set programs that you use
 local terminal    = "kitty"
 local fileManager = "thunar"
-local menu        = "hyprlauncher"
 
 
 -------------------
@@ -186,7 +185,7 @@ hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + Shift + Q", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + F", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(menu))
+hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("hyprlauncher -t"))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + W", hl.dsp.layout("togglesplit"))    -- dwindle only
 hl.bind(mainMod .. " + M", hl.dsp.layout("movetoroot active unstable"))
@@ -274,7 +273,7 @@ hl.window_rule({
 
 hl.workspace_rule({ workspace = "1", default_name = "term" })
 hl.workspace_rule({ workspace = "2", default_name = "web" })
-hl.workspace_rule({ workspace = "3", default_name = "code" })
+hl.workspace_rule({ workspace = "3", default_name = "code", gaps_in = 0, gaps_out = 0 })
 hl.workspace_rule({ workspace = "4", default_name = "game" })
 
 hl.window_rule({
@@ -286,6 +285,8 @@ hl.window_rule({
     name = "webstorm-workspace",
     match = { class = "jetbrains-webstorm" },
     workspace = "3",
+    rounding = 0,
+    rounding_power = 1.0,
 })
 
 hl.window_rule({

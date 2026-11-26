@@ -11,6 +11,11 @@
     wl-clipboard
   ];
 
+  imports = [
+    ./hyprland/hyprlauncher.nix
+    ./hyprland/hyprpaper.nix
+  ];
+
   home.pointerCursor = {
     enable = true;
     gtk.enable = true;
