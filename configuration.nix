@@ -65,7 +65,14 @@
   services.openssh.enable = true;
 
   # Desktop Environment
-  services.displayManager.gdm.enable = true;
+  services.displayManager = {
+    gdm.enable = true;
+    defaultSession = "hyprland-uwsm";
+    autoLogin = {
+      enable = true;
+      user = "mika";
+    };
+  };
   # services.displayManager.lightdm.enable = false;
   services.desktopManager.gnome.enable = true;
   services.desktopManager.plasma6.enable = false;
