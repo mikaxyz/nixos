@@ -1,0 +1,18 @@
+{ services, ... }:
+{
+  imports = [
+    ./hardware-configuration.nix
+  ];
+
+  services.gvfs.enable = true;
+  services.udisks2.enable = true;
+
+  fileSystems."/mnt/storage" = {
+    device = "/dev/disk/by-uuid/b1bb6d06-069e-4752-b539-68a19d47149a";
+    fsType = "ext4";
+    options = [
+      "nofail"
+      "x-gvfs-show"
+    ];
+  };
+}

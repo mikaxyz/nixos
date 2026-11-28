@@ -4,7 +4,6 @@
   system.stateVersion = "26.05";
 
   imports = [
-    ./hardware-configuration.nix
     ./modules/nixos/hyprland.nix
   ];
 
