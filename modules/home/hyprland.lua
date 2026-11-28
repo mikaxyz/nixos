@@ -285,6 +285,7 @@ hl.window_rule({
     name = "webstorm-workspace",
     match = { class = "jetbrains-webstorm" },
     workspace = "3",
+    group = "set always",
     rounding = 0,
     rounding_power = 1.0,
 })
