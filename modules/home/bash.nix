@@ -6,8 +6,11 @@
     shellAliases = {
       ll = "ls -la";
 
-      # Commit and push changes. Rebuild flake and switch
-      mj-sys-update = ''
+      mj-nixos-check = "sudo nixos-rebuild dry-activate --flake ~/nixos#desktop";
+
+      mj-nixos-switch = "sudo nixos-rebuild switch --flake ~/nixos#desktop";
+
+      mj-nixos-commit = ''
         cd ~/nixos && \
         git add . && \
         echo "=== Commit message ===" && \
