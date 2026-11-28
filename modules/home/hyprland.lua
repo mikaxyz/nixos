@@ -312,12 +312,14 @@ hl.config({
     group = {
         groupbar = {
             enabled = true,
-            height = 9,
-            indicator_height = 2,
+            gradients = true,
+            text_color = "rgb(ffffff)",
+            height = 14,
+            indicator_height = 0,
             indicator_gap = 0,
-            font_size = 9,
-            ["col.active"] = "rgba(ff00ff99)",
-            ["col.inactive"] = "rgba(00000000)",
+            font_size = 12,
+            ["col.active"] = "rgba(16161dff)",
+            ["col.inactive"] = "rgba(16161daa)",
         },
     },
 })
