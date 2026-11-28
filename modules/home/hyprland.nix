@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, config, ... }:
 
 {
   home.packages = with pkgs; [
@@ -35,6 +35,8 @@
     NotShowIn=Hyprland;
   '';
 
-  # Link your Lua configuration
-  xdg.configFile."hypr/hyprland.lua".source = ./hyprland.lua;
+  # Symlink dotfile(s)
+  xdg.configFile."hypr/hyprland.lua".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos/modules/home/hyprland.lua";
+
 }
