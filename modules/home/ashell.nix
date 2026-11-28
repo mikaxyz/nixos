@@ -14,6 +14,7 @@
         ];
         center = [ "Clock" ];
         right = [
+          "KeyboardLayout"
           "Tray"
           "SystemInfo"
           "Settings"

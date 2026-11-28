@@ -153,7 +153,7 @@ hl.config({
 
 hl.config({
     input = {
-        kb_layout  = "us",
+        kb_layout  = "us,se",
         kb_variant = "",
         kb_model   = "",
         kb_options = "",
@@ -164,6 +164,9 @@ hl.config({
             natural_scroll = false,
         },
     },
+})
+hl.bind("code:191", hl.dsp.exec_cmd("hyprctl switchxkblayout all next"), {
+  description = "Switch keyboard layout",
 })
 
 hl.gesture({

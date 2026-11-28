@@ -87,7 +87,7 @@
 
   # Keyboard
   services.xserver.xkb = {
-    layout = "us";
+    layout = "us,se";
     variant = "";
   };
   console.keyMap = "us";
@@ -99,7 +99,8 @@
         ids = [ "*" ];
         settings = {
           main = {
-            capslock = "overload(control, esc)";
+            capslock = "overload(control, macro(esc))";
+            esc = "f13";
           };
         };
       };
