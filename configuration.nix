@@ -29,6 +29,14 @@
     heroic
     adwaita-icon-theme
     bibata-cursors
+    (pkgs.symlinkJoin {
+      name = "mumble";
+      paths = [ pkgs.mumble ];
+      buildInputs = [ pkgs.makeWrapper ];
+      postBuild = ''
+        wrapProgram $out/bin/mumble --set DISABLE_RTKIT 1
+      '';
+    })
   ];
 
   fonts.packages = with pkgs; [
