@@ -1,4 +1,4 @@
-{ services, ... }:
+{ services, users, ... }:
 {
   imports = [
     ./hardware-configuration.nix
@@ -15,4 +15,20 @@
       "x-gvfs-show"
     ];
   };
+
+  # Sunshine
+  networking.interfaces.eno1.wakeOnLan.enable = true;
+
+  services.sunshine = {
+    enable = true;
+    autoStart = true;
+    capSysAdmin = true;
+    openFirewall = true;
+  };
+
+  hardware.uinput.enable = true;
+  users.users."mika".extraGroups = [
+    "uinput"
+    "input"
+  ];
 }

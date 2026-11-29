@@ -95,7 +95,10 @@
     enable = true;
     keyboards = {
       default = {
-        ids = [ "*" ];
+        ids = [
+          "*"
+          "-1209:0002" # Dont apply for moonlight clients
+        ];
         settings = {
           main = {
             capslock = "overload(control, macro(esc))";
