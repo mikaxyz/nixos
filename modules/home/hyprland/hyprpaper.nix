@@ -10,7 +10,13 @@ let
   '';
 in
 {
-  services.hyprpaper.enable = true;
+
+  services.hyprpaper = {
+    enable = true;
+    settings = {
+      splash = false;
+    };
+  };
 
   systemd.user.services.random-wallpaper = {
     Unit = {
