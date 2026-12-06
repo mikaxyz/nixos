@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  pkgs,
+  inputs,
+  ...
+}:
 
 {
   system.stateVersion = "26.05";
@@ -13,7 +18,9 @@
     "nix-command"
     "flakes"
   ];
-
+  nixpkgs.overlays = [
+    inputs.tidemail.overlays.default
+  ];
   environment.systemPackages = with pkgs; [
     vim
     wget
@@ -36,6 +43,7 @@
         wrapProgram $out/bin/mumble --set DISABLE_RTKIT 1
       '';
     })
+    tidemail
   ];
 
   fonts.packages = with pkgs; [
