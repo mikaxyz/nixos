@@ -1,7 +1,7 @@
 { pkgs, ... }:
 
 let
-  wallpaperDir = "/home/mika/Pictures/Walls";
+  wallpaperDir = "/home/mika/Pictures/Art";
   randomWallpaper = pkgs.writeShellScript "random-wallpaper" ''
     IMG=$(${pkgs.findutils}/bin/find "${wallpaperDir}" -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" \) | ${pkgs.coreutils}/bin/shuf -n 1)
     if [ -n "$IMG" ]; then
