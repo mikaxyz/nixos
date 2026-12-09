@@ -59,7 +59,6 @@
   boot.loader.timeout = 3;
 
   networking.networkmanager.enable = true;
-  networking.hostName = "mika-nixos";
 
   time.timeZone = "Europe/Stockholm";
   i18n.defaultLocale = "en_US.UTF-8";

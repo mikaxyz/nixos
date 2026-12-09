@@ -4,6 +4,8 @@
     ./hardware-configuration.nix
   ];
 
+  networking.hostName = "mika-nixos";
+
   services.gvfs.enable = true;
   services.udisks2.enable = true;
 
