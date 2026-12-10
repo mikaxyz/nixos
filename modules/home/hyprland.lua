@@ -99,8 +99,11 @@ hl.curve("easy",           { type = "spring", mass = 1, stiffness = 71.2633, dam
 hl.animation({ leaf = "global",        enabled = true,  speed = 10,   bezier = "default" })
 hl.animation({ leaf = "border",        enabled = true,  speed = 5.39, bezier = "easeOutQuint" })
 hl.animation({ leaf = "windows",       enabled = true,  speed = 4.79, spring = "easy" })
-hl.animation({ leaf = "windowsIn",     enabled = true,  speed = 4.1,  spring = "easy",         style = "popin 87%" })
-hl.animation({ leaf = "windowsOut",    enabled = true,  speed = 1.49, bezier = "linear",       style = "popin 87%" })
+hl.animation({ leaf = "windowsIn",     enabled = true,  speed = 7,  spring = "easy",         style = "popin 87%" })
+hl.animation({ leaf = "windowsOut",    enabled = true,  speed = 7, bezier = "linear",       style = "popin 87%" })
+
+hl.animation({ leaf = "windowsMove", enabled = true, speed = 1, bezier = "quick" })
+
 hl.animation({ leaf = "fadeIn",        enabled = true,  speed = 1.73, bezier = "almostLinear" })
 hl.animation({ leaf = "fadeOut",       enabled = true,  speed = 1.46, bezier = "almostLinear" })
 hl.animation({ leaf = "fade",          enabled = true,  speed = 3.03, bezier = "quick" })
@@ -161,8 +164,15 @@ hl.config({
         kb_rules   = "",
         follow_mouse = 1,
         sensitivity = 0,
-        touchpad = {
-            natural_scroll = false,
+
+	touchpad = {
+            natural_scroll = true,
+            clickfinger_behavior = true,
+            tap_to_click = true,
+            drag_lock = true,
+            drag_3fg = true,
+            disable_while_typing = true,
+            scroll_factor = 0.8,
         },
     },
 })
@@ -171,12 +181,42 @@ hl.bind("code:191", hl.dsp.exec_cmd("hyprctl switchxkblayout all next"), {
 })
 
 hl.gesture({
-    fingers = 3,
+    fingers = 4,
     direction = "horizontal",
     action = "workspace"
 })
 
+hl.gesture({
+  fingers = 4,
+  direction = "up",
+  scale = 4.8,
+  action = function()
+    hl.dispatch(hl.dsp.window.fullscreen({ action = "set", mode = "fullscreen" }))
+  end,
+})
 
+hl.gesture({
+  fingers = 4,
+  direction = "down",
+  scale = 1.8,
+  action = function()
+    hl.dispatch(hl.dsp.window.fullscreen({ action = "unset", mode = "fullscreen" }))
+  end,
+})
+
+hl.config({
+  animations = {
+    enabled = true,
+    bezier = {
+      "snappy, 0.05, 0.9, 0.1, 1.0",
+    },
+    animation = {
+      "windowsIn, 1, 7, default",
+      "windowsOut, 1, 7, default",
+      "windowsMove, 1, 2, snappy",
+    },
+  },
+})
 
 ---------------------
 ---- KEYBINDINGS ----
