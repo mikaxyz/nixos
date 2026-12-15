@@ -12,13 +12,17 @@
           "Workspaces"
           "WindowTitle"
         ];
-        center = [ "Clock" ];
+        center = [ "Tempo" ];
         right = [
           "KeyboardLayout"
           "Tray"
           "SystemInfo"
           "Settings"
         ];
+      };
+
+      tempo = {
+        clock_format = "%Y-%m-%d %H:%M";
       };
 
       workspaces = {
