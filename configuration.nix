@@ -57,6 +57,7 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.timeout = 3;
+  systemd.services.NetworkManager-wait-online.enable = false;
 
   networking.networkmanager.enable = true;
 
