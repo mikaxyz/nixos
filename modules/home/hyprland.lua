@@ -176,7 +176,7 @@ hl.config({
         },
     },
 })
-hl.bind("code:191", hl.dsp.exec_cmd("hyprctl switchxkblayout all next"), {
+hl.bind("ALT + code:191", hl.dsp.exec_cmd("hyprctl switchxkblayout all next"), {
     description = "Switch keyboard layout",
 })
 
