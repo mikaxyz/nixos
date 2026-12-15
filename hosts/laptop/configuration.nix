@@ -10,9 +10,10 @@
 
   networking.hostName = "mika-laptop";
 
-  boot.initrd.luks.devices."luks-1fce3b94-3757-4187-98dd-a9bb99cda23b".device =
-    "/dev/disk/by-uuid/1fce3b94-3757-4187-98dd-a9bb99cda23b";
-
+  boot.initrd.luks.devices."luks-1fce3b94-3757-4187-98dd-a9bb99cda23b" = {
+    device = "/dev/disk/by-uuid/1fce3b94-3757-4187-98dd-a9bb99cda23b";
+    allowDiscards = true;
+  };
   # Mac wifi
   nixpkgs.config.allowInsecurePredicate =
     pkg:

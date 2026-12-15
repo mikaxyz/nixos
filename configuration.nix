@@ -74,6 +74,7 @@
     LC_TIME = "sv_SE.UTF-8";
   };
 
+  services.fstrim.enable = true;
   services.printing.enable = false;
   services.pcscd.enable = true; # YubiKey
   services.openssh.enable = true;
