@@ -28,4 +28,16 @@
     "ssb"
     "brcmsmac"
   ];
+
+  # MacBook Fan Control
+  services.thermald.enable = true;
+  services.power-profiles-daemon.enable = true;
+  services.mbpfan = {
+    enable = true;
+    settings.general = {
+      low_temp = 55;
+      high_temp = 75;
+      max_temp = 85;
+    };
+  };
 }
