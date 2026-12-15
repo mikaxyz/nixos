@@ -23,7 +23,7 @@
     }@inputs:
     {
       nixosConfigurations = {
-        desktop = nixpkgs.lib.nixosSystem {
+        mika-desktop = nixpkgs.lib.nixosSystem {
           system = "x86_64-linux";
           specialArgs = { inherit inputs; };
           modules = [
@@ -38,7 +38,7 @@
             }
           ];
         };
-        laptop = nixpkgs.lib.nixosSystem {
+        mika-laptop = nixpkgs.lib.nixosSystem {
           system = "x86_64-linux";
           specialArgs = { inherit inputs; };
           modules = [
