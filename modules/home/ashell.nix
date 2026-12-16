@@ -7,6 +7,11 @@
     settings = {
       position = "Top";
 
+      window_title = {
+        mode = "Title";
+        truncate_title_after_length = 62;
+      };
+
       modules = {
         left = [
           "Workspaces"
