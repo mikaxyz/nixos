@@ -14,36 +14,6 @@
     # ./modules/home/waybar.nix
   ];
 
-  xdg.desktopEntries = {
-    webstorm = {
-      name = "WebStorm";
-      genericName = "IDE for Web Development";
-      comment = "JetBrains WebStorm";
-      exec = "webstorm %u";
-      icon = "webstorm";
-      terminal = false;
-      categories = [
-        "Development"
-        "IDE"
-      ];
-      type = "Application";
-    };
-
-    webstorm-light = {
-      name = "WebStorm (LightEdit)";
-      genericName = "Lightweight Code Editor";
-      comment = "JetBrains WebStorm in LightEdit mode";
-      exec = "webstorm -e %F";
-      icon = "webstorm";
-      terminal = false;
-      categories = [
-        "Development"
-        "TextEditor"
-      ];
-      type = "Application";
-    };
-  };
-
   # -------------------------------------------------------------------------
   # 🎯 TARGET 1: GNOME
   # -------------------------------------------------------------------------
