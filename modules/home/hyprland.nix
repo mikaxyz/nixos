@@ -26,15 +26,6 @@
     size = 24;
   };
 
-  # Silence GNOME's IBus popup when running Hyprland via UWSM
-  xdg.configFile."autostart/ibus-daemon.desktop".text = ''
-    [Desktop Entry]
-    Type=Application
-    Name=IBus Daemon
-    Hidden=true
-    NotShowIn=Hyprland;
-  '';
-
   # Symlink dotfile(s)
   xdg.configFile."hypr/hyprland.lua".source =
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos/modules/home/hyprland.lua";

@@ -100,8 +100,6 @@
     };
   };
   # services.displayManager.lightdm.enable = false;
-  services.desktopManager.gnome.enable = true;
-  services.desktopManager.plasma6.enable = false;
 
   # Keyboard
   services.xserver.xkb = {
