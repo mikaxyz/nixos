@@ -49,7 +49,10 @@
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
               home-manager.backupFileExtension = "backup";
-              home-manager.users.mika = import ./home-manager.nix;
+              home-manager.users.mika = {
+                imports = [ ./home-manager.nix ];
+                my.firefox.slim = true;
+              };
             }
           ];
         };

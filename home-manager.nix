@@ -6,6 +6,7 @@
   imports = [
     ./modules/home/ashell.nix
     ./modules/home/bash.nix
+    ./modules/home/firefox.nix
     ./modules/home/git.nix
     ./modules/home/hyprland.nix
     ./modules/home/lazygit.nix
