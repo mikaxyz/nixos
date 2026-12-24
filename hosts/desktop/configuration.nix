@@ -1,4 +1,9 @@
-{ services, users, ... }:
+{
+  services,
+  pkgs,
+  users,
+  ...
+}:
 {
   imports = [
     ./hardware-configuration.nix
@@ -32,5 +37,18 @@
   users.users."mika".extraGroups = [
     "uinput"
     "input"
+  ];
+
+  # qbittorrent
+  networking.firewall = {
+    enable = true;
+    allowedTCPPorts = [
+      59084
+      8088
+    ];
+    allowedUDPPorts = [ 59084 ];
+  };
+  environment.systemPackages = with pkgs; [
+    qbittorrent
   ];
 }
