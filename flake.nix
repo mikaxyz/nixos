@@ -22,40 +22,42 @@
       ...
     }@inputs:
     {
-      nixosConfigurations = {
-        mika-desktop = nixpkgs.lib.nixosSystem {
-          system = "x86_64-linux";
-          specialArgs = { inherit inputs; };
-          modules = [
-            ./configuration.nix
-            ./hosts/desktop/configuration.nix
-            home-manager.nixosModules.home-manager
+      nixosConfigurations =
+        let
+          mkSystem =
             {
-              home-manager.useGlobalPkgs = true;
-              home-manager.useUserPackages = true;
-              home-manager.backupFileExtension = "backup";
-              home-manager.users.mika = import ./home-manager.nix;
-            }
-          ];
+              hostConfigurationPath,
+              firefoxSlim ? false,
+            }:
+            nixpkgs.lib.nixosSystem {
+              system = "x86_64-linux";
+              specialArgs = { inherit inputs; };
+              modules = [
+                ./configuration.nix
+                hostConfigurationPath
+                home-manager.nixosModules.home-manager
+                {
+                  home-manager.useGlobalPkgs = true;
+                  home-manager.useUserPackages = true;
+                  home-manager.backupFileExtension = "backup";
+                  home-manager.users.mika = {
+                    imports = [ ./home-manager.nix ];
+                    my.firefox.slim = firefoxSlim;
+                  };
+                }
+              ];
+            };
+        in
+        {
+          mika-desktop = mkSystem {
+            hostConfigurationPath = ./hosts/desktop/configuration.nix;
+          };
+
+          mika-laptop = mkSystem {
+            hostConfigurationPath = ./hosts/laptop/configuration.nix;
+            firefoxSlim = true;
+          };
         };
-        mika-laptop = nixpkgs.lib.nixosSystem {
-          system = "x86_64-linux";
-          specialArgs = { inherit inputs; };
-          modules = [
-            ./configuration.nix
-            ./hosts/laptop/configuration.nix
-            home-manager.nixosModules.home-manager
-            {
-              home-manager.useGlobalPkgs = true;
-              home-manager.useUserPackages = true;
-              home-manager.backupFileExtension = "backup";
-              home-manager.users.mika = {
-                imports = [ ./home-manager.nix ];
-                my.firefox.slim = true;
-              };
-            }
-          ];
-        };
-      };
+
     };
 }
