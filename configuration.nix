@@ -44,6 +44,7 @@
       '';
     })
     tidemail
+    ungoogled-chromium
   ];
 
   fonts.packages = with pkgs; [
