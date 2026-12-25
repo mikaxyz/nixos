@@ -164,6 +164,8 @@ hl.config({
         kb_rules = "",
         follow_mouse = 1,
         sensitivity = 0,
+        repeat_rate = 100, -- default is 25
+        repeat_delay = 200, -- default is 600
 
         touchpad = {
             natural_scroll = true,
