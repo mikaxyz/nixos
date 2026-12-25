@@ -7,6 +7,7 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ./keyboard.nix
   ];
 
   networking.hostName = "mika-desktop";
