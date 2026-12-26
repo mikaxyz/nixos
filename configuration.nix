@@ -120,6 +120,9 @@
   services.pcscd.enable = true; # YubiKey
   services.openssh.enable = true;
 
+  services.gnome.gnome-keyring.enable = true;
+  security.pam.services.login.enableGnomeKeyring = true;
+
   # Desktop Environment
   services.displayManager = {
     gdm.enable = true;
