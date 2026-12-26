@@ -51,6 +51,7 @@
     ungoogled-chromium
     appimage-run
     gearlever
+    yazi
   ];
 
   fonts.packages = with pkgs; [
