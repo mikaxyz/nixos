@@ -10,6 +10,11 @@
 
   networking.hostName = "mika-laptop";
 
+  services.gvfs.enable = true;
+  services.udisks2.enable = true;
+  services.upower.enable = true;
+  hardware.bluetooth.enable = true;
+  
   boot.initrd.luks.devices."luks-1fce3b94-3757-4187-98dd-a9bb99cda23b" = {
     device = "/dev/disk/by-uuid/1fce3b94-3757-4187-98dd-a9bb99cda23b";
     allowDiscards = true;
