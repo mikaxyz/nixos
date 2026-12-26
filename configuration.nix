@@ -21,6 +21,10 @@
   nixpkgs.overlays = [
     inputs.tidemail.overlays.default
   ];
+  programs.appimage = {
+    enable = true;
+    binfmt = true;
+  };
   environment.systemPackages = with pkgs; [
     vim
     wget
@@ -45,6 +49,8 @@
     })
     tidemail
     ungoogled-chromium
+    appimage-run
+    gearlever
   ];
 
   fonts.packages = with pkgs; [
