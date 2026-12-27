@@ -80,8 +80,7 @@
   systemd.sleep.settings.Sleep = {
     HibernateDelaySec = "45min";
   };
-  services.logind.lidSwitch = "suspend-then-hibernate";
-
+  services.logind.settings.Login.HandleLidSwitch = "suspend-then-hibernate";
   environment.etc."libinput/local-overrides.quirks".text = ''
     [Apple MacBook Keyboard Internal]
     MatchName=Apple Inc. Apple Internal Keyboard / Trackpad
