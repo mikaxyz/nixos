@@ -36,8 +36,6 @@
   ];
 
   # MacBook Fan Control
-  services.thermald.enable = true;
-  services.power-profiles-daemon.enable = true;
   services.mbpfan = {
     enable = true;
     settings.general = {
@@ -46,6 +44,43 @@
       max_temp = 85;
     };
   };
+
+  # AC/battery tuning
+  services.power-profiles-daemon.enable = false;
+  services.tlp = {
+    enable = true;
+    settings = {
+      CPU_SCALING_GOVERNOR_ON_AC = "performance";
+      CPU_SCALING_GOVERNOR_ON_BAT = "powersave";
+
+      CPU_ENERGY_PERF_POLICY_ON_AC = "balance_performance";
+      CPU_ENERGY_PERF_POLICY_ON_BAT = "power";
+
+      CPU_BOOST_ON_AC = 1;
+      CPU_BOOST_ON_BAT = 0;
+
+      # Aggressive PCIe power saving for NVMe adapter
+      PCIE_ASPM_ON_AC = "default";
+      PCIE_ASPM_ON_BAT = "default";
+      RUNTIME_PM_ON_AC = "on";
+      RUNTIME_PM_ON_BAT = "auto";
+    };
+  };
+
+  # Allow NVMe deep idle states
+  boot.kernelParams = [
+    "nvme_core.default_ps_max_latency_us=5000"
+    "mem_sleep_default=deep"
+  ];
+
+  # Intel thermal management
+  services.thermald.enable = true;
+
+  # Prevent overnight NVMe standby drain
+  systemd.sleep.settings.Sleep = {
+    HibernateDelaySec = "45min";
+  };
+  services.logind.lidSwitch = "suspend-then-hibernate";
 
   environment.etc."libinput/local-overrides.quirks".text = ''
     [Apple MacBook Keyboard Internal]
