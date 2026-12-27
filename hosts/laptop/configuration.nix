@@ -19,6 +19,11 @@
     device = "/dev/disk/by-uuid/1fce3b94-3757-4187-98dd-a9bb99cda23b";
     allowDiscards = true;
   };
+
+  boot.extraModprobeConfig = ''
+    options hid_apple fnmode=2
+  '';
+
   # Mac wifi
   nixpkgs.config.allowInsecurePredicate =
     pkg:
@@ -67,8 +72,9 @@
     };
   };
 
-  # Allow NVMe deep idle states
   boot.kernelParams = [
+    "hid_apple.fnmode=2"
+    # Allow NVMe deep idle states
     "nvme_core.default_ps_max_latency_us=5000"
     "mem_sleep_default=deep"
   ];
