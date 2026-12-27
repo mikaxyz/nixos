@@ -52,6 +52,7 @@
     appimage-run
     gearlever
     yazi
+    openra
   ];
 
   fonts.packages = with pkgs; [
