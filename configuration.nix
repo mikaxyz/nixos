@@ -50,7 +50,6 @@
     tidemail
     ungoogled-chromium
     appimage-run
-    gearlever
     yazi
     openra
   ];

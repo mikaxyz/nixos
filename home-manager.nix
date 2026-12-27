@@ -14,6 +14,17 @@
     # ./modules/home/waybar.nix
   ];
 
+  xdg.desktopEntries.vera20k = {
+    name = "VERA20K";
+    genericName = "Real-time strategy game";
+    exec = "env DESKTOPINTEGRATION=1 appimage-run /home/mika/AppImages/vera20k.appimage";
+    icon = "/home/mika/AppImages/.icons/vera20k.png";
+    categories = [
+      "Game"
+      "StrategyGame"
+    ];
+  };
+
   # Packages
   home.packages = with pkgs; [
     htop
