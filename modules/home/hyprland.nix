@@ -4,7 +4,6 @@
   home.packages = with pkgs; [
     wofi
     thunar
-    hyprlauncher
     kitty
     hyprpaper
     dunst
@@ -12,7 +11,6 @@
   ];
 
   imports = [
-    ./hyprland/hyprlauncher.nix
     ./hyprland/hyprpaper.nix
   ];
 

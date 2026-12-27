@@ -10,6 +10,7 @@
     ./modules/home/git.nix
     ./modules/home/hyprland.nix
     ./modules/home/lazygit.nix
+    ./modules/home/rofi.nix
     ./modules/home/ssh.nix
     # ./modules/home/waybar.nix
   ];
