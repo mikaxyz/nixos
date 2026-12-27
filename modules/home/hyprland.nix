@@ -4,7 +4,6 @@
   home.packages = with pkgs; [
     wofi
     thunar
-    kitty
     hyprpaper
     dunst
     wl-clipboard

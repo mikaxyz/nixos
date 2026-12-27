@@ -15,6 +15,19 @@
     # ./modules/home/waybar.nix
   ];
 
+  programs.kitty = {
+    enable = true;
+    themeFile = "adwaita_darker";
+    font = {
+      name = "JetBrainsMono Nerd Font";
+      size = 12;
+    };
+    settings = {
+      background_opacity = "0.9";
+      window_padding_width = 8;
+    };
+  };
+
   gtk = {
     enable = true;
     theme = {
