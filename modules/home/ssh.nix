@@ -18,6 +18,11 @@
         HostName = "157.180.70.178";
         User = "mika";
       };
+      "filomon" = {
+        HostName = "192.168.1.136";
+        User = "root";
+        identityFile = "~/.ssh/id_ed25519";
+      };
     };
   };
 }
