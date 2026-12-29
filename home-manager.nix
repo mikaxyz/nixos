@@ -43,6 +43,18 @@
     };
   };
 
+  qt = {
+    enable = true;
+    platformTheme.name = "adwaita";
+    style = {
+      name = "adwaita-dark";
+      package = [
+        pkgs.adwaita-qt
+        pkgs.adwaita-qt6
+      ];
+    };
+  };
+
   xdg.desktopEntries.vera20k = {
     name = "VERA20K";
     genericName = "Real-time strategy game";
